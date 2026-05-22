@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Carina – Yachting Range | Elmari Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF7F4;
+  --warm-white:#FDFBF8;
+  --blush-light:#F2E8E0;
+  --blush-mid:#EDE0D4;
+  --sand:#DFD0C2;
+  --coral:#C07B6B;
+  --coral-dark:#A36353;
+  --gold:#B89474;
+  --charcoal:#2B2B2B;
+  --mid:#7A6E68;
+  --light:#A89E98;
+  --btn:#3D2B2B;
+}
+body{background:#D8CCBF;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased;color:var(--charcoal)}
+.wrap{max-width:660px;margin:36px auto;background:var(--warm-white);box-shadow:0 8px 48px rgba(60,40,30,.14);overflow:hidden;}
+img{display:block;max-width:100%}
+
+/* PROMO BAR */
+.promo{background:var(--coral);color:#fff;text-align:center;padding:9px 20px;font-size:10px;font-weight:300;letter-spacing:.22em;text-transform:uppercase}
+
+/* TOPBAR */
+.topbar{background:var(--warm-white);border-bottom:1px solid var(--sand);padding:16px 30px;display:flex;align-items:center;justify-content:space-between}
+.topbar-links{display:flex;gap:16px}
+.topbar-links a{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal);text-decoration:none;font-weight:400;transition:opacity 0.2s ease;}
+.topbar-links a:hover{opacity:0.7;}
+.logo-wrap img{height:44px}
+
+/* HERO: 2×2 grid of actual product photos, no crop */
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--sand);position:relative}
+.hero-grid img{width:100%;height:auto;display:block}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(30,20,15,.55) 0%,rgba(30,20,15,.10) 45%,rgba(30,20,15,.30) 100%);
+  pointer-events:none
+}
+.hero-text{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:32px 36px 36px;
+  background:linear-gradient(to top,rgba(20,12,8,.78) 0%,rgba(20,12,8,0) 100%);
+  text-align:center; /* Centered banner typography */
+}
+.hero-eye{font-size:9px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:8px}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;line-height:1.02;color:#fff;margin-bottom:4px}
+.hero-title em{font-style:italic;color:#F0D9C8}
+.hero-sub{font-size:9.5px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.75);margin:12px 0 18px}
+.hero-pill{display:inline-block;border:1px solid rgba(255,255,255,.40);color:#fff;font-size:9px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;padding:8px 20px;background:rgba(255,255,255,.08)}
+.hero-badge{
+  position:absolute;bottom:24px;right:24px;
+  width:72px;height:72px;border-radius:50%;
+  background:var(--coral);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:7px
+}
+.hero-badge .b1{font-family:'Cormorant Garamond',serif;font-size:11px;color:#fff;line-height:1.2}
+.hero-badge .b2{font-size:7px;letter-spacing:.08em;color:rgba(255,255,255,.82);text-transform:uppercase;margin-top:2px}
+
+/* INTRO */
+.intro{background:var(--blush-light);padding:34px 52px;text-align:center;border-bottom:1px solid var(--sand)}
+.intro p{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;font-style:italic;color:var(--charcoal);line-height:1.65}
+.intro strong{font-style:normal;font-weight:500;color:var(--coral-dark)}
+
+/* FEATURE STRIP */
+.feat{display:flex;background:var(--warm-white);border-bottom:1px solid var(--sand)}
+.fi{flex:1;text-align:center;padding:17px 6px;border-right:1px solid var(--sand)}
+.fi:last-child{border-right:none}
+.fi i{font-size:13px;color:var(--coral);display:block;margin-bottom:6px}
+.fi span{font-size:7.5px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);display:block}
+
+/* SECTION HEAD */
+.sh{text-align:center;padding:44px 32px 24px;background:var(--warm-white)}
+.sh-eye{font-size:8.5px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+.sh-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--charcoal);line-height:1.1}
+.sh-title em{font-style:italic}
+.sh-rule{width:26px;height:1px;background:var(--coral);margin:12px auto 0}
+
+/* SHIRTMAKER DRESS: side-by-side full photos + quote */
+.dress-block{margin:0 22px 4px;display:flex;gap:2px;align-items:flex-start}
+.dress-block img{width:50%;height:auto}
+.dress-quote{margin:0 22px 28px;background:var(--blush-light);padding:32px 36px;display:flex;align-items:center;gap:32px}
+.dq-text{}
+.dq-q{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;color:var(--charcoal);line-height:1.55;margin-bottom:10px}
+.dq-cite{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral)}
+
+/* PRODUCT INFO CARD */
+.prod-card{margin:0 22px 28px;background:var(--blush-light);padding:30px 32px}
+.tag{display:inline-block;font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--coral);border:1px solid var(--sand);padding:4px 11px;margin-bottom:12px}
+.pe{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--coral);margin-bottom:6px;font-weight:400}
+.pn{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--charcoal);line-height:1.15;margin-bottom:4px}
+.pn em{font-style:italic}
+.ps{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.pd{font-size:12px;font-weight:300;line-height:1.82;color:var(--mid);margin-bottom:15px;max-width:480px}
+.swatches{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.sw-l{font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--light)}
+.sw{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--sand)}
+.sw-w{background:#F7F3EE}
+.sw-c{background:#5A3728}
+.sw-n{font-size:9.5px;color:var(--mid);font-weight:300}
+.btn{display:inline-block;font-family:'Jost',sans-serif;font-size:9px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:11px 22px;cursor:pointer;transition:all 0.2s ease;}
+.btn-dark{background:var(--btn);color:#fff;border:1px solid var(--btn);}
+.btn-dark:hover{background:transparent;color:var(--btn);}
+.btn-outline{background:transparent;color:var(--btn);border:1px solid var(--btn)}
+.btn-outline:hover{background:var(--btn);color:#fff;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* FABRIC */
+.fab{background:var(--btn);padding:44px 44px;display:flex;gap:32px;align-items:center}
+.fab-t{flex:1}
+.fab-eye{font-size:8px;letter-spacing:.32em;text-transform:uppercase;color:var(--coral);margin-bottom:9px}
+.fab-title{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:#fff;line-height:1.1;margin-bottom:12px}
+.fab-title em{font-style:italic;color:#F0D9C8}
+.fab-body{font-size:12px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.82;margin-bottom:20px}
+.fab-stats{display:flex;gap:22px}
+.sn{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:300;color:#F0D9C8;display:block;line-height:1}
+.sl{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.40)}
+.fab-img{width:190px;height:auto;flex-shrink:0;align-self:flex-start}
+
+/* 3-UP GRID */
+.g3{display:flex;gap:2px;margin:0 22px 28px;align-items:flex-start}
+.gi{flex:1;background:var(--warm-white);overflow:hidden;border:1px solid var(--cream);}
+.gi img{width:100%;height:auto}
+.gi-body{padding:12px 12px 16px}
+.gi-eye{font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin-bottom:3px}
+.gi-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;color:var(--charcoal);line-height:1.25;margin-bottom:5px}
+.gi-desc{font-size:10px;font-weight:300;color:var(--mid);line-height:1.65;margin-bottom:8px}
+.la{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--btn);text-decoration:none;border-bottom:1px solid var(--sand);padding-bottom:2px;font-weight:400;transition:opacity 0.2s;}
+.la:hover{opacity:0.7;}
+
+/* PANTS: image natural height, text alongside */
+.pants{display:flex;margin:0 22px 28px;background:var(--blush-light);align-items:stretch}
+.pants-b{flex:1;padding:32px 26px;display:flex;flex-direction:column;justify-content:center}
+.pants-imgs{width:42%;flex-shrink:0;display:flex;flex-direction:column;gap:2px}
+.pants-imgs img{width:100%;height:auto}
+
+/* LIFESTYLE: natural ratio, overlay on left half */
+.life-full{position:relative;margin:0 22px 28px;overflow:hidden}
+.life-full img{width:100%;height:auto}
+.life-full-ov{position:absolute;inset:0;background:linear-gradient(100deg,rgba(43,28,22,.72) 0%,rgba(43,28,22,0) 60%);display:flex;align-items:center;padding:0 36px}
+.life-full-q{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;font-style:italic;color:#fff;max-width:240px;line-height:1.35;margin-bottom:6px}
+.life-full-s{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.60)}
+
+/* STORY */
+.story{text-align:center;padding:44px 52px;background:var(--warm-white)}
+.story h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--charcoal);line-height:1.25;margin-bottom:12px}
+.story h3 em{font-style:italic;color:var(--coral-dark)}
+.story p{font-size:12px;font-weight:300;color:var(--mid);line-height:1.85;max-width:420px;margin:0 auto 24px}
+
+/* CTA */
+.cta{background:var(--blush-mid);padding:48px 40px;text-align:center;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.cta-eye{font-size:8.5px;letter-spacing:.30em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:37px;font-weight:300;color:var(--charcoal);line-height:1.15;margin-bottom:8px}
+.cta-title em{font-style:italic}
+.cta-sub{font-size:10.5px;font-weight:300;letter-spacing:.10em;color:var(--mid);margin-bottom:24px}
+.cta-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* BOUTIQUE ROW */
+.br{background:var(--warm-white);display:flex;justify-content:center;align-items:stretch;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.bi{flex:1;text-align:center;padding:20px 8px;border-right:1px solid var(--sand)}
+.bi:last-child{border-right:none}
+.bi i{font-size:15px;color:var(--charcoal);display:block;margin-bottom:7px}
+.bi .bt{font-size:8px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--charcoal);display:block;margin-bottom:2px}
+.bi .bs{font-size:8px;font-weight:300;color:var(--mid);display:block}
+
+/* FOOTER */
+.footer{background:var(--blush-light);padding:34px 40px 22px;text-align:center;border-top:1px solid var(--sand)}
+.footer img{height:36px;margin:0 auto 18px;display:block;} /* Explicitly centered */
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:13px;flex-wrap:wrap}
+.footer-links a{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);text-decoration:none;transition:opacity 0.2s;}
+.footer-links a:hover{opacity:0.7;}
+.footer-rule{width:100%;height:1px;background:var(--sand);margin-bottom:13px}
+.footer-legal{font-size:9.5px;font-weight:300;color:var(--light);line-height:1.75}
+.footer-legal a{color:var(--mid);text-decoration:none}
+
+/* ── RESPONSIVE MOBILE FIXES (UNDER 600PX) ── */
+@media screen and (max-width: 600px) {
+  .wrap { margin: 0 auto; width: 100%; max-width: 100%; box-shadow: none; }
+  .topbar { flex-direction: column; gap: 12px; padding: 16px; text-align: center; }
+  .topbar-links { justify-content: center; width: 100%; }
+  
+  /* Hero typography and layout protection */
+  .hero-title { font-size: 38px !important; }
+  .hero-badge { width: 62px; height: 62px; bottom: 12px; right: 12px; padding: 5px; }
+  .hero-badge .b1 { font-size: 10px; }
+  .hero-badge .b2 { font-size: 5.5px; }
+  .hero-text { padding: 24px 20px; }
+  
+  .intro { padding: 28px 20px; }
+  
+  /* Stack structural features */
+  .feat { flex-wrap: wrap; }
+  .fi { flex: 1 1 50%; border-bottom: 1px solid var(--sand); border-right: 1px solid var(--sand); padding: 14px 6px; }
+  .fi:nth-child(2n) { border-right: none; }
+  .fi:last-child { flex: 1 1 100%; border-bottom: none; border-right: none; }
+  
+  /* Layout margins reset */
+  .dress-block { margin: 0 12px 4px; }
+  .dress-quote { margin: 0 12px 20px; padding: 24px; gap: 16px; flex-direction: column; text-align: center; }
+  .prod-card { margin: 0 12px 20px; padding: 24px 20px; }
+  
+  /* Fabric layout wrap */
+  .fab { flex-direction: column; padding: 36px 20px; gap: 24px; text-align: center; }
+  .fab-img { width: 100%; max-width: 240px; align-self: center; }
+  .fab-stats { justify-content: center; }
+  
+  /* 3-Up grid converts to clean vertical card stack */
+  .g3 { flex-direction: column; margin: 0 12px 20px; gap: 16px; }
+  .gi { width: 100%; }
+  
+  /* Pants structural wrap: images stack beside the product text gracefully */
+  .pants { flex-direction: column-reverse; margin: 0 12px 20px; }
+  .pants-b { padding: 28px 20px; text-align: center; }
+  .pants-imgs { width: 100%; flex-direction: row; gap: 2px; }
+  .pants-imgs img { width: 50%; }
+  .btn-row { justify-content: center; }
+  
+  .life-full { margin: 0 12px 20px; }
+  .life-full-ov { padding: 0 20px; }
+  .life-full-q { font-size: 18px; max-width: 100%; }
+  
+  .story { padding: 36px 20px; }
+  
+  /* Boutique features layout mapping */
+  .br { flex-wrap: wrap; }
+  .bi { flex: 1 1 50%; border-bottom: 1px solid var(--sand); border-right: 1px solid var(--sand); padding: 16px 8px; }
+  .bi:nth-child(2n) { border-right: none; }
+  .bi:nth-child(3), .bi:nth-child(4) { border-bottom: none; }
+  
+  .cta { padding: 36px 20px; }
+  .cta-title { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- PROMO BAR -->
+<div class="promo">New Arrival &nbsp;·&nbsp; Bella Carina Yachting Range &nbsp;·&nbsp; Italian Linen &nbsp;·&nbsp; Elmari Boutique</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-links"><a href="https://elmari.com.au" target="_blank">Shop Now</a><a href="https://elmari.com.au" target="_blank">Collections</a></div>
+  <div class="logo-wrap"><img src="https://elmari.com.au/cdn/shop/files/Elmari-logo.png?height=80&v=1683527780" alt="Elmari Boutique"></div>
+  <div class="topbar-links"><a href="https://elmari.com.au" target="_blank">In-Store</a><a href="https://elmari.com.au" target="_blank">Contact</a></div>
+</div>
+
+<!-- HERO: 2x2 grid of full uncropped product images -->
+<div class="hero-grid">
+  <img src="https://i.ibb.co/bjkRN89P/IMG-9583.jpg" alt="Yachting Shirtmaker Dress White">
+  <img src="https://i.ibb.co/q3jDmjzv/IMG-0416.jpg" alt="Yachting Halter Neck Top">
+  <img src="https://i.ibb.co/hFGbHMwD/IMG-0374.jpg" alt="Malta Linen Shorts">
+  <img src="https://i.ibb.co/XkzfdkkK/IMG-0390.jpg" alt="Yachting Linen Pants">
+  <div class="hero-overlay"></div>
+  <div class="hero-text">
+    <div class="hero-eye">Bella Carina — In-House Label by Elmari</div>
+    <div class="hero-title">The Yachting<br><em>Range</em></div>
+    <div class="hero-sub">Effortless Coastal Style &nbsp;·&nbsp; Italian Linen</div>
+    <div class="hero-pill">New Season &nbsp;·&nbsp; Affordable Luxury</div>
+  </div>
+  <div class="hero-badge"><span class="b1">Italian<br>Linen</span><span class="b2">Higher Thread Count</span></div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <p>Dressed for the deck, the marina, the moment.<br><strong>Bella Carina</strong> is where sumptuous Italian linen meets effortless coastal living — wearable luxury at a price that makes perfect sense.</p>
+</div>
+
+<!-- FEATURE STRIP -->
+<div class="feat">
+  <div class="fi"><i class="fa-solid fa-leaf"></i><span>Italian Linen</span></div>
+  <div class="fi"><i class="fa-solid fa-water"></i><span>Coastal Style</span></div>
+  <div class="fi"><i class="fa-solid fa-gem"></i><span>Affordable Luxury</span></div>
+  <div class="fi"><i class="fa-solid fa-shirt"></i><span>Higher Thread Count</span></div>
+  <div class="fi"><i class="fa-solid fa-store"></i><span>In Store &amp; Online</span></div>
+</div>
+
+<!-- SHIRTMAKER DRESS -->
+<div class="sh">
+  <div class="sh-eye">The Signature Piece</div>
+  <div class="sh-title">Yachting <em>Shirtmaker</em> Dress</div>
+  <div class="sh-rule"></div>
+</div>
+
+<!-- Two full dress photos side by side — natural height, no crop -->
+<div class="dress-block">
+  <img src="https://i.ibb.co/bjkRN89P/IMG-9583.jpg" alt="Yachting Shirtmaker Dress White">
+  <img src="https://elmari.com.au/cdn/shop/files/YachtingPantTau1.jpg?v=1763615585&width=1100" alt="Yachting Shirtmaker Dress Chocolate">
+</div>
+
+<!-- Quote + info below the photos -->
+<div class="dress-quote">
+  <div class="dq-text">
+    <div class="dq-q">"Designed for women who move through life with ease — and look extraordinary doing it."</div>
+    <div class="dq-cite">Bella Carina &nbsp;·&nbsp; Elmari Boutique</div>
+  </div>
+</div>
+
+<!-- Product detail card -->
+<div class="prod-card">
+  <div class="tag">Bella Carina</div>
+  <div class="pe">Yachting Shirtmaker Dress</div>
+  <div class="pn">Italian Linen &nbsp;<em>Effortless</em></div>
+  <div class="ps">Higher Thread Count &nbsp;·&nbsp; Coastal Luxury</div>
+  <div class="pd">A relaxed shirtmaker silhouette in sumptuous higher-thread-count Italian linen — breathable, refined, and effortlessly elegant from the marina to dinner. Available in classic shades designed for timeless resort wear.</div>
+  <div class="swatches">
+    <span class="sw-l">Colours:</span>
+    <div class="sw sw-w"></div>
+    <div class="sw sw-c"></div>
+    <span class="sw-n">White &amp; Chocolate</span>
+  </div>
+  <a href="https://elmari.com.au" target="_blank" class="btn btn-dark">Shop the Dress</a>
+</div>
+
+<!-- FABRIC STORY -->
+<div class="fab">
+  <div class="fab-t">
+    <div class="fab-eye">The Fabric</div>
+    <div class="fab-title">Luxurious<br><em>Italian Linen</em></div>
+    <div class="fab-body">Every piece in the Yachting Range is crafted from higher-thread-count Italian linen — a fabric that drapes beautifully, breathes effortlessly, and only improves with wear. Affordable luxury, redefined.</div>
+    <div class="fab-stats">
+      <div><span class="sn">100%</span><span class="sl">Italian Linen</span></div>
+      <div><span class="sn">4</span><span class="sl">Pieces in Range</span></div>
+      <div><span class="sn">∞</span><span class="sl">Wears Per Season</span></div>
+    </div>
+  </div>
+  <img class="fab-img" src="https://i.ibb.co/bjkRN89P/IMG-9583.jpg" alt="Italian linen detail">
+</div>
+
+<!-- 3-UP GRID: full natural-height images -->
+<div class="sh" style="padding-top:42px;">
+  <div class="sh-eye">The Full Collection</div>
+  <div class="sh-title">Complete the <em>Look</em></div>
+  <div class="sh-rule"></div>
+</div>
+
+<div class="g3">
+  <div class="gi">
+    <img src="https://i.ibb.co/q3jDmjzv/IMG-0416.jpg" alt="Yachting Halter Neck Top">
+    <div class="gi-body">
+      <div class="gi-eye">Bella Carina</div>
+      <div class="gi-name">Yachting Halter Neck Top</div>
+      <div class="gi-desc">Elegant Italian linen halter. Perfect paired with the Malta Shorts or Linen Pants.</div>
+      <a href="https://elmari.com.au" target="_blank" class="la">Enquire In Store</a>
+    </div>
+  </div>
+  <div class="gi">
+    <img src="https://i.ibb.co/hFGbHMwD/IMG-0374.jpg" alt="Malta Linen Shorts">
+    <div class="gi-body">
+      <div class="gi-eye">Bella Carina</div>
+      <div class="gi-name">Malta Linen Shorts</div>
+      <div class="gi-desc">Relaxed and refined. Crafted for warm days on the water.</div>
+      <a href="https://elmari.com.au" target="_blank" class="la">Enquire In Store</a>
+    </div>
+  </div>
+  <div class="gi">
+    <img src="https://i.ibb.co/XkzfdkkK/IMG-0390.jpg" alt="Yachting Linen Pants">
+    <div class="gi-body">
+      <div class="gi-eye">Bella Carina</div>
+      <div class="gi-name">Yachting Linen Pants</div>
+      <div class="gi-desc">Wide-leg Italian linen with a statement belt. The anchor piece.</div>
+      <a href="https://elmari.com.au" target="_blank" class="la">Shop Online</a>
+    </div>
+  </div>
+</div>
+
+<!-- PANTS FEATURE: natural-height images stacked, text beside -->
+<div class="pants">
+  <div class="pants-b">
+    <div class="tag">Available Online Now</div>
+    <div class="pe">Yachting Linen Pants</div>
+    <div class="pn"><em>The Trouser</em><br>with the Belt</div>
+    <div class="ps" style="margin-bottom:12px;">Higher Thread Count &nbsp;·&nbsp; Italian Linen</div>
+    <div class="pd" style="margin-bottom:18px;">Wide, fluid, and cinched with a signature waist belt. The Yachting Linen Pants move beautifully and are now available to shop online.</div>
+    <div class="btn-row">
+      <a href="https://elmari.com.au" target="_blank" class="btn btn-dark">Shop Online</a>
+      <a href="https://elmari.com.au" target="_blank" class="btn btn-outline">Find In Store</a>
+    </div>
+  </div>
+  <div class="pants-imgs">
+    <img src="https://elmari.com.au/cdn/shop/files/YachtingPantTau1.jpg?v=1763615585&width=1100" alt="Yachting Linen Pants front">
+    <img src="https://elmari.com.au/cdn/shop/files/YachtingPantTau.jpg?v=1763615585&width=1100" alt="Yachting Linen Pants detail">
+  </div>
+</div>
+
+<!-- LIFESTYLE FULL WIDTH — natural ratio -->
+<div class="life-full">
+  <img src="https://i.ibb.co/hFtmSzBy/Stylish-women-aboard-a-luxurious-yacht.png" alt="Yachting lifestyle">
+  <div class="life-full-ov">
+    <div>
+      <div class="life-full-q">"Elmari Boutique — In Store &amp; Online"</div>
+      <div class="life-full-s">Bella Carina &nbsp;·&nbsp; Yachting Range &nbsp;·&nbsp; Italian Linen</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="story">
+  <div class="sh-eye">About Bella Carina</div>
+  <h3>An <em>in-house label</em> made<br>for the way you live</h3>
+  <p>Bella Carina was born at Elmari to offer something the fashion world rarely delivers — clothing that feels luxurious, flatters every shape, and never asks you to choose between quality and value. The Yachting Range is our love letter to the coast.</p>
+  <a href="https://elmari.com.au" target="_blank" class="btn btn-dark">Explore the Full Range</a>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-eye">Bella Carina &nbsp;·&nbsp; Elmari Boutique</div>
+  <div class="cta-title">Your <em>Yachting</em> Wardrobe<br>Awaits</div>
+  <div class="cta-sub">In Store at Mooloolaba &nbsp;·&nbsp; Available Online Now</div>
+  <div class="cta-btns">
+    <a href="https://elmari.com.au" target="_blank" class="btn btn-dark">Shop Online</a>
+    <a href="https://elmari.com.au" target="_blank" class="btn btn-outline">Find Our Boutique</a>
+  </div>
+</div>
+
+<!-- BOUTIQUE ROW -->
+<div class="br">
+  <div class="bi"><i class="fa-solid fa-truck"></i><span class="bt">Free Shipping</span><span class="bs">Orders over $300</span></div>
+  <div class="bi"><i class="fa-solid fa-rotate-left"></i><span class="bt">Easy Returns</span><span class="bs">Hassle-free</span></div>
+  <div class="bi"><i class="fa-solid fa-location-dot"></i><span class="bt">Mooloolaba</span><span class="bs">Sunshine Coast</span></div>
+  <div class="bi"><i class="fa-regular fa-star"></i><span class="bt">5-Star Rated</span><span class="bs">By our customers</span></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <img src="https://elmari.com.au/cdn/shop/files/Elmari-logo.png?height=80&v=1683527780" alt="Elmari Boutique">
+  <div class="footer-links">
+    <a href="https://elmari.com.au" target="_blank">Shop All</a>
+    <a href="https://elmari.com.au" target="_blank">Bella Carina</a>
+    <a href="https://elmari.com.au" target="_blank">Our Story</a>
+    <a href="https://elmari.com.au" target="_blank">Our Boutiques</a>
+    <a href="https://elmari.com.au" target="_blank">Contact</a>
+  </div>
+  <div class="footer-rule"></div>
+  <div class="footer-legal">
+    &copy; 2026 Elmari Boutique. All rights reserved.<br>
+    You're receiving this because you're a valued Elmari customer.<br>
+    <a href="#">Unsubscribe</a> &nbsp;·&nbsp; <a href="#">Update Preferences</a>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
